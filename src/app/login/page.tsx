@@ -19,6 +19,12 @@ export default function LoginPage() {
     setLoading(true);
     setErrorMsg('');
 
+    // Mock bypass for testing the UI
+    if (email === 'admin@gorelosrios.cl' && password === 'admin123') {
+      router.push('/');
+      return;
+    }
+
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password,

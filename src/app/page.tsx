@@ -1,4 +1,5 @@
 import React from 'react';
+import Link from 'next/link';
 import styles from './page.module.css';
 import { Bell, LayoutDashboard, PlusCircle, FileText } from 'lucide-react';
 
@@ -147,28 +148,30 @@ interface ProjectData {
 
 function ProjectCard({ project }: { project: ProjectData }) {
   return (
-    <div className={styles.projectCard}>
-      <div className={styles.projectCardHeader}>
-        <div>
-          <h3 className={styles.projectCardTitle}>{project.title}</h3>
-          <p className={styles.projectCardId}>ID: {project.id}</p>
+    <Link href={`/projects/${project.id}`} style={{textDecoration: 'none', color: 'inherit'}}>
+      <div className={styles.projectCard}>
+        <div className={styles.projectCardHeader}>
+          <div>
+            <h3 className={styles.projectCardTitle}>{project.title}</h3>
+            <p className={styles.projectCardId}>ID: {project.id}</p>
+          </div>
+          <span className={`${styles.statusBadge} ${project.statusClass}`}>
+            {project.status}
+          </span>
         </div>
-        <span className={`${styles.statusBadge} ${project.statusClass}`}>
-          {project.status}
-        </span>
+        <div className={styles.progressBarWrapper}>
+          <div
+            className={styles.progressBarFill}
+            style={{ width: `${project.progress}%`, backgroundColor: project.progressColor }}
+          ></div>
+        </div>
+        <div className={styles.projectFooter}>
+          <span className={styles.projectStage}>Etapa Actual: {project.stage}</span>
+          <span className={styles.projectPercent}>
+            {project.progress === 100 ? "Finalizado" : `${project.progress}% Completado`}
+          </span>
+        </div>
       </div>
-      <div className={styles.progressBarWrapper}>
-        <div
-          className={styles.progressBarFill}
-          style={{ width: `${project.progress}%`, backgroundColor: project.progressColor }}
-        ></div>
-      </div>
-      <div className={styles.projectFooter}>
-        <span className={styles.projectStage}>Etapa Actual: {project.stage}</span>
-        <span className={styles.projectPercent}>
-          {project.progress === 100 ? "Finalizado" : `${project.progress}% Completado`}
-        </span>
-      </div>
-    </div>
+    </Link>
   );
 }
