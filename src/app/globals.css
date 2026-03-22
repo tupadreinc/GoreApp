@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-govblue-50: #eff6ff;
+  --color-govblue-100: #dbeafe;
+  --color-govblue-600: #2563eb;
+  --color-govblue-700: #1d4ed8;
+  --color-govblue-800: #1e40af;
+  --color-govblue-900: #1e3a8a;
+}
+
+:root {
+  --govblue-600: #2563eb;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+
+  --font-sans: 'Inter', sans-serif;
+  --bg-color: #f8fafc;
+  --text-main: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.98);
+}

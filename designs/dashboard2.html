@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Regional Government Dashboard</title>
+<!-- BEGIN: External Scripts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- END: External Scripts -->
+<!-- BEGIN: Custom Configurations -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            govblue: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Custom Configurations -->
+<style data-purpose="custom-layout">
+    body {
+      background-color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Smooth transition for active states */
+    .btn-active:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-900">
+<!-- BEGIN: MainHeader -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+<div class="px-4 py-3 flex items-center justify-between">
+<!-- User Profile Branding -->
+<div class="flex items-center gap-3" data-purpose="user-branding">
+<div class="w-10 h-10 rounded-full bg-govblue-600 flex items-center justify-center text-white font-bold shadow-sm">
+          RM
+        </div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-800 leading-tight">Gerente Regional</span>
+<span class="text-xs text-slate-500">Sede del Distrito</span>
+</div>
+</div>
+<!-- Notifications and Actions -->
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-600 hover:bg-slate-100 rounded-full transition-colors" data-purpose="notification-bell">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<!-- Active Indicator -->
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 border-2 border-white rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main class="p-4 space-y-6">
+<!-- BEGIN: SummaryCards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4" data-purpose="metrics-overview">
+<!-- Total Projects -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">TOTAL DE PROYECTOS</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-slate-900">124</span>
+<span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">+4%</span>
+</div>
+</div>
+<!-- Pending Evaluation -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">EVALUACIÓN PENDIENTE</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-amber-600">18</span>
+<span class="text-xs font-medium text-slate-400">Requiere Acción</span>
+</div>
+</div>
+<!-- Approved -->
+<div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col">
+<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">APROBADOS</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-bold text-govblue-600">86</span>
+<span class="text-xs font-medium text-slate-400">Este Año Fiscal</span>
+</div>
+</div>
+</section>
+<!-- END: SummaryCards -->
+<!-- BEGIN: ProjectsListSection -->
+<section class="space-y-4" data-purpose="project-listing">
+<div class="flex items-center justify-between">
+<h2 class="text-lg font-bold text-slate-800">Proyectos Presentados</h2>
+<button class="text-sm font-medium text-govblue-600 hover:underline">Ver Todo</button>
+</div>
+<!-- List Container -->
+<div class="space-y-3">
+<!-- Project Item 1 -->
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm active:bg-slate-50 transition-colors" data-purpose="project-card">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-slate-900 leading-snug">Rural Electrification Phase IV</h3>
+<p class="text-xs text-slate-500 font-mono">ID: PROJ-2024-089</p>
+</div>
+<span class="bg-amber-100 text-amber-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">En Evaluación</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-4">
+<div class="bg-amber-500 h-1.5 rounded-full" style="width: 45%;"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-slate-400">Etapa Actual: Revisión Técnica</span>
+<span class="text-[10px] font-semibold text-slate-600">45% Completado</span>
+</div>
+</div>
+<!-- Project Item 2 -->
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm active:bg-slate-50 transition-colors" data-purpose="project-card">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-slate-900 leading-snug">Urban Water Supply Expansion</h3>
+<p class="text-xs text-slate-500 font-mono">ID: PROJ-2024-072</p>
+</div>
+<span class="bg-govblue-100 text-govblue-700 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Aprobado</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-4">
+<div class="bg-govblue-600 h-1.5 rounded-full" style="width: 100%;"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-slate-400">Etapa Actual: Implementación</span>
+<span class="text-[10px] font-semibold text-slate-600">Finalizado</span>
+</div>
+</div>
+<!-- Project Item 3 -->
+<div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm active:bg-slate-50 transition-colors" data-purpose="project-card">
+<div class="flex justify-between items-start mb-2">
+<div>
+<h3 class="font-bold text-slate-900 leading-snug">Primary Health Clinic Rehab</h3>
+<p class="text-xs text-slate-500 font-mono">ID: PROJ-2024-105</p>
+</div>
+<span class="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-1 rounded uppercase tracking-wide">Presentado</span>
+</div>
+<div class="w-full bg-slate-100 h-1.5 rounded-full mt-4">
+<div class="bg-slate-400 h-1.5 rounded-full" style="width: 15%;"></div>
+</div>
+<div class="flex justify-between items-center mt-2">
+<span class="text-[10px] text-slate-400">Etapa Actual: Verificación de Documentación</span>
+<span class="text-[10px] font-semibold text-slate-600">15% Completado</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ProjectsListSection -->
+</main>
+<!-- BEGIN: BottomNavigation -->
+<nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 pb-safe px-6 py-3 flex justify-between items-center" data-purpose="mobile-nav">
+<button class="flex flex-col items-center gap-1 text-govblue-600">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"></path>
+<path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"></path>
+</svg>
+<span class="text-[10px] font-bold">Panel</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium">Nuevo Proyecto</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="text-[10px] font-medium">Informes</span>
+</button>
+</nav>
+<!-- END: BottomNavigation -->
+<div aria-hidden="true" class="h-20"></div> <!-- Spacer for fixed nav -->
+</body></html>
